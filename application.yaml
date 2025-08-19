@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: wong-app
+spec:
+  project: default
+  source:
+    repoURL: "https://github.com/wcywong69/3-13_activity.git"
+    targetRevision: main
+    path: .
+    #  (depends on which folder it's in)
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: group3-ns
+  syncPolicy:
+    syncOptions:
+    - CreateNamespace=true
+    automated:
+      prune: true
+      selfHeal: true
